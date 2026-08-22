@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szerelmes levelek 💌</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Háttér dekoráció -->
+    <div class="heart">♥</div>
+    <div class="heart">♥</div>
+    <div class="heart">♥</div>
+    <div class="heart">♥</div>
+    <div class="heart">♥</div>
+
+
+    <!-- FŐOLDAL -->
+
+    <main class="page">
+
+        <header class="header">
+            <h1>Szerelmes levelek</h1>
+            <p>Válassz egy levelet, és nyisd ki. 💗</p>
+        </header>
+
+
+        <section class="letters">
+
+            <!-- 1. levél -->
+
+            <div class="letter-card"
+                 onclick="openLetter(
+                    'Nyisd ki, ha hiányzom',
+                    `Tudom, hogy néha vannak olyan pillanatok, amikor nagyon hiányzom.
+
+Ilyenkor csak szeretném, ha tudnád, hogy én is gondolok rád.
+
+Lehet, hogy éppen nem vagyunk egymás mellett, de ettől még ugyanúgy ott vagy a gondolataimban.
+
+Remélem, hogy amikor ezt a levelet olvasod, egy kicsit mosolyogsz.
+
+És ha nagyon hiányzom...
+
+csak gondolj arra, hogy hamarosan újra együtt leszünk. ❤️`,
+                    'Szeretettel, BF'
+                 )">
+
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="seal">♥</div>
+                </div>
+
+                <div class="letter-title">
+                    Nyisd ki, ha hiányzom
+                </div>
+
+                <div class="letter-subtitle">
+                    Egy kis üzenet neked
+                </div>
+
+            </div>
+
+
+            <!-- 2. levél -->
+
+            <div class="letter-card"
+                 onclick="openLetter(
+                    'Nyisd ki, ha rossz napod van',
+                    `Nem tudom pontosan, milyen napod volt.
+
+De azt szeretném, hogy most egy pillanatra minden mást tegyél félre.
+
+Vegyél egy nagy levegőt.
+
+Nem kell mindig mindennek tökéletesnek lennie.
+
+És ne feledd:
+
+van valaki, aki nagyon szeret téged, és mindig szeretné látni azt a gyönyörű mosolyodat.
+
+Holnap egy új nap lesz. 🌸`,
+                    'Mindig melletted, BF'
+                 )">
+
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="seal">♥</div>
+                </div>
+
+                <div class="letter-title">
+                    Nyisd ki, ha rossz napod van
+                </div>
+
+                <div class="letter-subtitle">
+                    Egy kis mosoly neked
+                </div>
+
+            </div>
+
+
+            <!-- 3. levél -->
+
+            <div class="letter-card"
+                 onclick="openLetter(
+                    'Csak mert szeretlek',
+                    `Nincs különösebb oka annak, hogy ezt a levelet megnyitottad.
+
+Talán csak kíváncsi voltál.
+
+De van valami, amit szeretnék, ha tudnál.
+
+Nagyon fontos vagy nekem.
+
+Szeretem a közös pillanatainkat, a beszélgetéseinket, a nevetéseinket, és azt is, hogy egyszerűen csak melletted lehetek.
+
+Köszönöm, hogy vagy nekem. 💗`,
+                    'Szeretlek, BF'
+                 )">
+
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="seal">♥</div>
+                </div>
+
+                <div class="letter-title">
+                    Csak mert szeretlek
+                </div>
+
+                <div class="letter-subtitle">
+                    Ezt bármikor kinyithatod
+                </div>
+
+            </div>
+
+
+            <!-- 4. levél -->
+
+            <div class="letter-card"
+                 onclick="openLetter(
+                    'Nyisd ki, ha mosolyogni szeretnél',
+                    `Ez a levél egyetlen dolgot szeretne elérni.
+
+Hogy mosolyogj.
+
+Ha most sikerült, akkor már megérte megnyitnod.
+
+Ha pedig még mindig nem mosolyogsz...
+
+akkor képzeld el, hogy valaki itt áll melletted, és próbál mindenáron megnevettetni.
+
+Remélem, sikerült. ❤️`,
+                    'Egy nagy ölelés, BF'
+                 )">
+
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="seal">♥</div>
+                </div>
+
+                <div class="letter-title">
+                    Nyisd ki, ha mosolyogni szeretnél
+                </div>
+
+                <div class="letter-subtitle">
+                    Figyelem: mosolygásveszély
+                </div>
+
+            </div>
+<!-- 5. levél -->
+
+            <div class="letter-card"
+                 onclick="openLetter(
+                    'Nyisd ki, ha mérges vagy rám',
+                    `Nem biztos, hogy tudom, de...
+
+Biztos, hogy mérges vagy rám vagy nagyon szomorú vagy.
+
+Esetleg még utálod is magad, ha valami olyat mondtam.
+
+De ismersz engem és életem árán sem akarnálak téged megbántani.
+
+Túl sokszor nem tudom, hogy mit mondjak, vagy mit tegyek, hogy jobb legyen.
+
+Szörnyen sajnálom. ❤️`,
+                    'A bocsánatot kérő, BF'
+                 )">
+
+                <div class="envelope">
+                    <div class="flap"></div>
+                    <div class="seal">♥</div>
+                </div>
+
+                <div class="letter-title">
+                    Nyisd ki, ha mérges vagy rám
+                </div>
+
+                <div class="letter-subtitle">
+                    Nagyon sajnálom, ha megbántottalak
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MEGNYITOTT LEVÉL -->
+
+    <div class="overlay" id="letterOverlay">
+
+        <div class="open-letter">
+
+            <div class="paper-decoration"></div>
+
+            <h2 id="letterTitle"></h2>
+
+            <div class="letter-content" id="letterContent"></div>
+
+            <div class="signature" id="letterSignature"></div>
+
+            <button class="close-btn" onclick="closeLetter()">
+                Levél bezárása
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const overlay = document.getElementById("letterOverlay");
+        const title = document.getElementById("letterTitle");
+        const content = document.getElementById("letterContent");
+        const signature = document.getElementById("letterSignature");
+
+
+        function openLetter(letterTitle, letterContent, letterSignature) {
+
+            title.textContent = letterTitle;
+            content.textContent = letterContent;
+            signature.textContent = letterSignature;
+
+            overlay.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+        }
+
+
+        function closeLetter() {
+
+            overlay.classList.remove("active");
+
+            document.body.style.overflow = "";
+        }
+
+
+        // Kattintás a háttérre = bezárás
+
+        overlay.addEventListener("click", function(event) {
+
+            if (event.target === overlay) {
+                closeLetter();
+            }
+
+        });
+
+
+        // ESC = bezárás
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeLetter();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

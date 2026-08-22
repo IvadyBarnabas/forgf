@@ -1,0 +1,330 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35), transparent 25%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.25), transparent 25%),
+                linear-gradient(135deg, #ffd6e7, #f8a8c8, #ef8fb5);
+            color: #6d304d;
+            overflow-x: hidden;
+        }
+
+        /* Háttér szívek */
+
+        .heart {
+            position: fixed;
+            color: rgba(255,255,255,0.35);
+            font-size: 25px;
+            animation: floatHeart linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart:nth-child(1) {
+            left: 8%;
+            bottom: -50px;
+            animation-duration: 12s;
+        }
+
+        .heart:nth-child(2) {
+            left: 25%;
+            bottom: -50px;
+            animation-duration: 16s;
+            animation-delay: 3s;
+        }
+
+        .heart:nth-child(3) {
+            left: 50%;
+            bottom: -50px;
+            animation-duration: 13s;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(4) {
+            left: 72%;
+            bottom: -50px;
+            animation-duration: 18s;
+            animation-delay: 5s;
+        }
+
+        .heart:nth-child(5) {
+            left: 90%;
+            bottom: -50px;
+            animation-duration: 14s;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(30deg);
+                opacity: 0;
+            }
+        }
+
+        /* Főoldal */
+
+        .page {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            padding: 70px 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: clamp(40px, 6vw, 72px);
+            color: #7c294e;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(126, 41, 78, 0.15);
+        }
+
+        .header p {
+            font-size: 19px;
+            color: #8e4965;
+        }
+
+        /* Levelek */
+
+        .letters {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 35px;
+        }
+
+        .letter-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.35s ease;
+        }
+
+        .letter-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .envelope {
+            width: 210px;
+            height: 145px;
+            position: relative;
+            background: #fff8fb;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(120, 30, 70, 0.18);
+            overflow: hidden;
+        }
+
+        /* Boríték alsó része */
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 105px solid transparent;
+            border-right: 105px solid transparent;
+            border-bottom: 75px solid #f5c0d3;
+            z-index: 2;
+        }
+
+        /* Boríték felső hajtása */
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 105px solid transparent;
+            border-right: 105px solid transparent;
+            border-top: 75px solid #f8d1df;
+            z-index: 4;
+            transform-origin: top;
+            transition: 0.5s ease;
+        }
+
+        .letter-card:hover .flap {
+            border-top-color: #f6c4d7;
+        }
+
+        .seal {
+            position: absolute;
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            background: #d95c88;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            left: 50%;
+            top: 62%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            font-size: 19px;
+            box-shadow: 0 5px 12px rgba(140, 40, 80, 0.2);
+        }
+
+        .letter-title {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #742e4e;
+            text-align: center;
+        }
+
+        .letter-subtitle {
+            margin-top: 7px;
+            font-size: 14px;
+            color: #9b5b73;
+            text-align: center;
+        }
+
+        /* Modal */
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(72, 23, 43, 0.55);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.35s ease;
+            z-index: 100;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .open-letter {
+            width: min(700px, 95vw);
+            max-height: 85vh;
+            overflow-y: auto;
+            background:
+                linear-gradient(rgba(255,255,255,0.96), rgba(255,245,249,0.96));
+            border-radius: 8px;
+            padding: 65px 70px;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            transform: scale(0.75) translateY(30px);
+            opacity: 0;
+            transition: 0.5s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .overlay.active .open-letter {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .paper-decoration {
+            position: absolute;
+            inset: 18px;
+            border: 1px solid #efbfd1;
+            pointer-events: none;
+        }
+
+        .open-letter h2 {
+            text-align: center;
+            color: #8c3157;
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .letter-content {
+            color: #593343;
+            font-size: 18px;
+            line-height: 1.9;
+            white-space: pre-line;
+        }
+
+        .signature {
+            margin-top: 35px;
+            text-align: right;
+            color: #9a4265;
+            font-size: 19px;
+            font-style: italic;
+        }
+
+        .close-btn {
+            display: block;
+            margin: 40px auto 0;
+            border: none;
+            background: #d95c88;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .close-btn:hover {
+            background: #bd456f;
+            transform: translateY(-2px);
+        }
+
+        /* Mobil */
+
+        @media (max-width: 600px) {
+
+            .page {
+                padding: 45px 20px;
+            }
+
+            .header {
+                margin-bottom: 40px;
+            }
+
+            .header h1 {
+                font-size: 42px;
+            }
+
+            .header p {
+                font-size: 16px;
+            }
+
+            .letters {
+                gap: 30px;
+            }
+
+            .open-letter {
+                padding: 45px 35px;
+            }
+
+            .open-letter h2 {
+                font-size: 26px;
+            }
+
+            .letter-content {
+                font-size: 16px;
+                line-height: 1.75;
+            }
+        }
